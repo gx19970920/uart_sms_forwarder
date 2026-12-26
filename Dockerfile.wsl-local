@@ -1,0 +1,8 @@
+FROM scratch
+WORKDIR /app
+ENV TZ=CST-8
+COPY --chmod=0755 ./bin/uart_sms_forwarder-linux-amd64 ./uart_sms_forwarder
+COPY ./config/cacert.pem /etc/ssl/certs/ca-certificates.crt
+VOLUME ["/app/data"]
+EXPOSE 8080
+ENTRYPOINT ["./uart_sms_forwarder"]

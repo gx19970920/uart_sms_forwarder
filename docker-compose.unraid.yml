@@ -1,0 +1,30 @@
+services:
+  uart_sms_forwarder:
+    image: gx19970920/uart_sms_forwarder_air780ehm:latest
+    container_name: uart_sms_forwarder
+    restart: unless-stopped
+
+    ports:
+      - "8090:8080"
+
+    volumes:
+      - /mnt/user/appdata/sms/data:/app/data
+      - /mnt/user/appdata/sms/logs:/app/logs
+      - /mnt/user/appdata/sms/config.yaml:/app/config.yaml:ro
+      - /dev:/dev
+
+    device_cgroup_rules:
+      - 'c 166:* rwm'
+
+    security_opt:
+      - no-new-privileges:true
+
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+
+    environment:
+      - TZ=Asia/Shanghai

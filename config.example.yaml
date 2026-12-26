@@ -1,0 +1,68 @@
+database:
+  enabled: true
+  type: sqlite
+  sqlite:
+    path: "./data/app.db"
+  show_sql: false
+log:
+  level: info # 日志等级  debug,info,warning,error
+  filename: ./logs/sms.log
+
+server:
+  addr: "0.0.0.0:8080"
+  ip_extractor: "X-Real-IP"
+
+App:
+  # JWT配置
+  JWT:
+    # 随机生成一个 32 字节的字符串，推荐使用 openssl rand -base64 32 生成
+    Secret: ""
+    ExpiresHours: 168 # 7天
+  Users:
+    # 使用 Bcrypt 加密，默认密码为 admin123，建议首次登录后修改密码，搜索 bcrypt在线加密网站 即可
+    admin: "$2y$12$7DXcOiX1D59xNTIn5riUKusAPLP88LxxoczWmUT83MBj5EFznbp8a"
+  OIDC:
+    Enabled: false
+    Issuer: ""
+    ClientID: ""
+    ClientSecret: ""
+    RedirectURL: "http://localhost:8080/oidc/callback"
+
+  # 串口配置
+  Serial:
+    # 留空则自动检测，建议首次启动后手动指定
+    Port: ""
+    # Multi-device mode: set a stable explicit port for every module. Use
+    # /dev/serial/by-id paths on Linux/Unraid where available. Each configured
+    # device stays pinned to its own Port even after a reconnect. When Devices
+    # is present, Port above is ignored and DefaultDeviceID is used by legacy
+    # APIs and scheduled SMS tasks.
+    # DefaultDeviceID: "giffgaff"
+    # Devices:
+    #   - ID: "giffgaff"
+    #     Name: "giffgaff"
+    #     Port: "/dev/serial/by-id/usb-Air780EHM-giffgaff"
+    #     # Optional fallback. Some carriers do not expose the MSISDN through
+    #     # mobile.number(), so this is displayed only when automatic discovery is empty.
+    #     PhoneNumber: "07700900001"
+    #   - ID: "ctexcel"
+    #     Name: "CTExcel"
+    #     Port: "/dev/serial/by-id/usb-Air780EHM-ctexcel"
+
+  # Dedicated device and mobile-network alerting. Keep real credentials only
+  # in your private config.yaml, never in this template or source control.
+  DeviceAlert:
+    Enabled: false
+    DeviceOfflineEnabled: true
+    MobileNetworkEnabled: true
+    # Alert after this many seconds without a fresh status response.
+    NetworkStatusTimeoutSeconds: 45
+    # Enterprise WeCom group robot webhook.
+    WeComBotWebhook: ""
+    # Enterprise WeCom application message configuration.
+    WeComApp:
+      CorpID: ""
+      AgentID: 0
+      Secret: ""
+      # Empty or "@all" sends to the application's visible users.
+      ToUser: "@all"

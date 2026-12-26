@@ -1,0 +1,22 @@
+# Local Docker build that does not require pulling a base image.
+#
+# The main Dockerfile uses alpine and is still the preferred release image.
+# This file is useful when Docker Hub access is unavailable: the Go binary is
+# built with CGO_ENABLED=0 and can run from scratch.
+
+FROM scratch
+
+WORKDIR /app
+
+ENV TZ=CST-8
+
+ARG TARGETARCH=amd64
+
+COPY --chmod=755 ./bin/uart_sms_forwarder-linux-${TARGETARCH} ./uart_sms_forwarder
+COPY ./config/cacert.pem /etc/ssl/certs/ca-certificates.crt
+
+VOLUME ["/app/data"]
+
+EXPOSE 8080
+
+ENTRYPOINT ["./uart_sms_forwarder"]

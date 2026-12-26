@@ -1,0 +1,22 @@
+services:
+  uart_sms_forwarder:
+    image: gx19970920/uart_sms_forwarder_air780ehm:latest
+    container_name: uart_sms_forwarder
+    restart: unless-stopped
+
+    ports:
+      - "8080:8080"
+
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+      - ./config.yaml:/app/config.yaml:ro
+      # A /dev bind exposes ttyACM nodes created after the container starts.
+      # The cgroup rule below limits added device access to USB ACM serial devices.
+      - /dev:/dev
+
+    device_cgroup_rules:
+      - 'c 166:* rwm'
+
+    environment:
+      - TZ=Asia/Shanghai

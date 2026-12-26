@@ -1,0 +1,24 @@
+
+# IntelliJ project files
+.idea
+*.iml
+out
+gen
+data
+bin
+app.db
+config.yaml
+logs
+.DS_Store
+
+# Local toolchains, deploy backups, demos and archives
+.tools/
+.deploy/
+.official_demo_cc/
+*.tar
+*.zip
+.env
+.env.*
+!.env.example
+web/dist/
+
