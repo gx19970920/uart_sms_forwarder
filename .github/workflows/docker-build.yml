@@ -27,11 +27,10 @@ jobs:
         id: get_version
         run: echo "VERSION=${GITHUB_REF#refs/tags/}" >> $GITHUB_ENV
 
-      # 检出代码
+      # 检出代码（使用 git clone 兼容 GitHub SHA-256 仓库）
       - name: 检出代码
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
+        run: |
+          git clone --depth=1 --branch "${GITHUB_REF_NAME}" "https://github.com/${GITHUB_REPOSITORY}.git" .
 
       # 安装 make 和 upx
       - name: 安装 make 和 upx
