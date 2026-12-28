@@ -1,5 +1,7 @@
 # 短信UART转发器
 
+> **声明 / Attribution**：本项目修改自 [dushixiang/uart_sms_forwarder](https://github.com/dushixiang/uart_sms_forwarder)，在此基础上增加了多卡（ICCID 自动匹配）、通话录音、设备异常告警、可靠性与安全加固等改动。感谢原作者 [dushixiang](https://github.com/dushixiang) 的开源贡献！
+
 基于 合宙Air780 XXX 系列设备的短信转发系统，支持接收短信并通过串口转发到上位机。
 
 [项目说明](https://blog.typesafe.cn/posts/air780e-giffgaff/)
@@ -151,5 +153,9 @@ systemctl start uart_sms_forwarder
 打开浏览器访问 8080 端口。
 
 修改密码等配置项，请参考 [config.example.yaml](config.example.yaml) 文件。
+
+## 🙏 致谢与来源
+
+本项目基于并修改自原作者的开源项目：[dushixiang/uart_sms_forwarder](https://github.com/dushixiang/uart_sms_forwarder)。
 
 
